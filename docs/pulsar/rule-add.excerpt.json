@@ -1,0 +1,10 @@
+{
+  "op": "rule.add",
+  "rule": {
+    "id": "R-0047",
+    "title": "Domain Event Outbox 원자성",
+    "directive": "Aggregate state 변경과 `domain_event_outbox` 저장은 같은 transaction에서 commit 또는 rollback되고 broker 외부 발행은 commit 이후에만 수행한다.",
+    "rationale": null,
+    "verification": "TEST: rollback·commit·publisher integration test를 실행한다.; PASS: rollback에는 state와 outbox가 없고 commit된 record만 외부 발행된다."
+  }
+}

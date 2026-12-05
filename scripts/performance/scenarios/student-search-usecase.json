@@ -1,0 +1,11 @@
+{
+  "name": "student-search-usecase",
+  "mode": "usecase",
+  "module": "domains/membership/application/use-cases/queries/search-student-memberships.use-case.js",
+  "export": "SearchStudentMembershipsUseCase",
+  "tenantId": "${PERF_TENANT_ID}",
+  "input": { "first": 20, "keyword": "${PERF_KEYWORD}" },
+  "memoryMode": "forced-gc",
+  "assertions": [{ "path": "edges.length", "min": 1 }],
+  "workload": { "warmup": 5, "iterations": 30, "concurrency": 1, "timeoutMs": 30000 }
+}

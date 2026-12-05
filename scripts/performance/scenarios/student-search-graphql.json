@@ -1,0 +1,12 @@
+{
+  "name": "student-search-graphql",
+  "mode": "graphql",
+  "endpoint": "http://127.0.0.1:3334/graphql",
+  "operationName": "PerformanceStudentSearch",
+  "query": "query PerformanceStudentSearch($courseId: ID!, $keyword: String) { node(id: $courseId) { ... on Course { enrollableStudents(first: 20, keyword: $keyword) { edges { cursor } pageInfo { hasNextPage endCursor } } } } }",
+  "variables": { "courseId": "${PERF_COURSE_GLOBAL_ID}", "keyword": "${PERF_KEYWORD}" },
+  "headers": { "cookie": "${PERF_SESSION_COOKIE}", "x-tenant-id": "${PERF_TENANT_ID}" },
+  "actorId": "${PERF_ACTOR_ID}",
+  "assertions": [{ "path": "node.enrollableStudents.edges.length", "min": 1 }],
+  "workload": { "warmup": 5, "iterations": 30, "concurrency": 1, "timeoutMs": 30000 }
+}

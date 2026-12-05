@@ -1,0 +1,4 @@
+export enum AttendanceTargetIneligibilityReasons {
+  ENROLLMENT_NOT_MARKABLE = 'ENROLLMENT_NOT_MARKABLE',
+  MEMBERSHIP_WITHDRAWN = 'MEMBERSHIP_WITHDRAWN',
+}
