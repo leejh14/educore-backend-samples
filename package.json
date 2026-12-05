@@ -1,5 +1,5 @@
 {
-  "name": "backend-design-samples",
+  "name": "educore-backend-samples",
   "version": "1.0.0",
   "private": true,
   "description": "알림 전달·출석 동시성·AI 개발 규칙·성능 측정의 공개용 코드 발췌",
